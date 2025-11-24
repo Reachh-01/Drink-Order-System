@@ -1,0 +1,75 @@
+{% extends 'drinks/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Your Order</h1>
+        
+        {% if cart_items %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Order Items</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                            <div>
+                                <h6>{{ item.drink.name }}</h6>
+                                <small class="text-muted">${{ item.price }} each</small>
+                            </div>
+                            <div class="text-end">
+                                <p class="mb-1">Quantity: {{ item.quantity }}</p>
+                                <strong>${{ item.get_total_price }}</strong>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>${{ order.total_amount }}</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong>${{ order.total_amount }}</strong>
+                        </div>
+                        
+                        <form method="post" action="{% url 'checkout' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="customer_name" class="form-label">Customer Name</label>
+                                <input type="text" class="form-control" id="customer_name" name="customer_name" value="{{ order.customer_name }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="table_number" class="form-label">Table Number</label>
+                                <input type="number" class="form-control" id="table_number" name="table_number" value="{{ order.table_number }}" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Place Order</button>
+                        </form>
+                        
+                        <a href="{% url 'menu' %}" class="btn btn-outline-primary w-100 mt-2">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <h3>Your cart is empty</h3>
+            <p>Start adding some delicious drinks to your order!</p>
+            <a href="{% url 'menu' %}" class="btn btn-primary">Browse Menu</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

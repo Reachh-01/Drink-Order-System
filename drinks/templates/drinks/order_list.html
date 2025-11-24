@@ -1,0 +1,9 @@
+{% extends 'drinks/base.html' %}
+
+{% block content %}
+<h1>Order List</h1>
+
+{% for item in orders_data %}
+    <p>Order #{{ item.order.id }} - {{ item.item_count }} items - {{ item.order.status }}</p>
+{% endfor %}
+{% endblock %}
