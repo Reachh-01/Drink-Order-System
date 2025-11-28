@@ -14,6 +14,18 @@
     <style>
         body {
             font-family: "Poppins", sans-serif !important;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure body takes full viewport height */
+        }
+
+        main {
+            flex: 1; /* This makes the main content grow and push footer down */
+        }
+
+        .footer {
+            margin-top: auto; /* Pushes footer to bottom */
+            background-color: #343a40 !important;
         }
 
         .drink-card {
@@ -41,22 +53,21 @@
                 <a class="nav-link" href="{% url 'menu' %}">Menu</a>
                 <a class="nav-link" href="{% url 'cart' %}">My Cart</a>
                 <a class="nav-link" href="{% url 'order_list' %}">Orders</a>
-<!--                <a class="nav-link" href="/admin/">Admin</a>-->
             </div>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main class="flex-grow-1">
         {% block content %}
         <!-- Content from child templates goes here -->
         {% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light py-4 mt-5">
+    <footer class="footer bg-dark text-light py-4 mt-auto">
         <div class="container text-center">
-            <p>&copy; 2025 Drink Ordering System. All rights reserved.</p>
+            <p class="mb-0">&copy; 2025 Drink Ordering System. All rights reserved.</p>
         </div>
     </footer>
 

@@ -8,8 +8,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Drink)
 class DrinkAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category', 'price', 'is_available']
-    list_filter = ['category', 'is_available']
+    list_display = ['name', 'category', 'price']
+    list_filter = ['category']
     search_fields = ['name']
 
 class OrderItemInline(admin.TabularInline):

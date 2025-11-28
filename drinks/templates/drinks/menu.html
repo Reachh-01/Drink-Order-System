@@ -4,7 +4,7 @@
 <div class="container mt-4">
     <div class="row">
         <div class="col-12">
-            <h1 class="text-center mb-4">🍹 Our Drink Menu</h1>
+            <h1 class="text-center mb-4">Our Drink Menu</h1>
 
             {% for category, drinks_list in menu_data.items %}
             <div class="category-section mb-5">
@@ -40,7 +40,7 @@
                                         {% csrf_token %}
                                         <div class="input-group">
                                             <input type="number" class="form-control"
-                                                   name="quantity" value="1" min="1" max="10">
+                                                   name="quantity" value="1" min="1" max="100">
                                             <button type="submit" class="btn btn-primary">
                                                 Add to Cart
                                             </button>
